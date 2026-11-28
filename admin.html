@@ -119,6 +119,32 @@ header.top .lang-select option{color:#14213d}
 .stat.active{border-top-color:var(--navy);outline:2px solid var(--sky)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
+<script>
+// Filet de sécurité : si une erreur survient, elle s'affiche à l'écran (au lieu d'une page blanche)
+(function () {
+  var queue = [];
+  function show(msg) {
+    if (/createClient/.test(msg)) msg = "Supabase n'a pas pu se charger (connexion internet ou bloqueur de pubs ?). " + msg;
+    if (/\bsb\b is not defined|sb is not defined/.test(msg)) msg = "config.js est introuvable ou incorrect sur le site. " + msg;
+    queue.push(msg);
+    render();
+  }
+  function render() {
+    if (!document.body || !queue.length) return;
+    var box = document.getElementById('fatalBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'fatalBox';
+      box.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99999;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:12px 14px;font:14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.15)';
+      document.body.appendChild(box);
+    }
+    box.textContent = 'Erreur : ' + queue.join(' | ');
+  }
+  window.addEventListener('error', function (e) { show(e.message || 'erreur'); });
+  window.addEventListener('unhandledrejection', function (e) { show(String((e.reason && e.reason.message) || e.reason)); });
+  document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -350,7 +376,7 @@ function setLang(l) {
 </script>
 </head>
 <body data-title="title.admin">
-<div id="loginView" style="display:none">
+<div id="loginView">
   <select class="lang-select lang-float" onchange="setLang(this.value)" aria-label="Language" style="background:#fff;color:#0b1f4b;border-color:#dbe5f1">
     <option value="fr">FR – Français</option>
     <option value="en">EN – English</option>
@@ -448,6 +474,7 @@ function setLang(l) {
 </div>
 
 <script>
+if (typeof sb === 'undefined') throw new Error('sb is not defined');
 let apps = [];
 let current = null;
 
@@ -716,7 +743,9 @@ document.addEventListener('langchange', () => {
   renderDetails();
 });
 
-init();
+init().catch(function (e) {
+  showLogin(null, 'Erreur : ' + (e && e.message ? e.message : e));
+});
 </script>
 </body>
 </html>
