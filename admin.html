@@ -69,6 +69,7 @@ button.full{width:100%;margin-top:20px;padding:13px}
 .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700}
 .b-nouveau{background:#e0f0ff;color:#1366b3}
 .b-en_revue{background:#fff4d6;color:#a16207}
+.b-attente_modele{background:#ffe8d6;color:#c2410c}
 .b-entretien{background:#e6e0ff;color:#5b3fc9}
 .b-accepte{background:#dcfce7;color:#15803d}
 .b-refuse{background:#fee2e2;color:#b91c1c}
@@ -159,7 +160,7 @@ const I18N = {
     'opt.chooseFirst': "Choisir d'abord...",
     'err.generic': 'Erreur',
 
-    'st.nouveau': 'Nouveau', 'st.en_revue': 'En revue', 'st.entretien': 'Entretien',
+    'st.nouveau': 'Nouveau', 'st.en_revue': 'En revue', 'st.attente_modele': 'Attente de modèle', 'st.entretien': 'Entretien',
     'st.accepte': 'Accepté', 'st.refuse': 'Refusé',
 
     'v.Homme': 'Homme', 'v.Femme': 'Femme', 'v.Messenger': 'Messenger', 'v.WhatsApp': 'WhatsApp',
@@ -212,6 +213,7 @@ const I18N = {
     'ag.sendError': "Erreur lors de l'envoi",
     'ag.info.nouveau': "Candidature reçue. Tu peux encore la modifier tant que le recruteur ne l'a pas ouverte.",
     'ag.info.en_revue': "Ton dossier est en cours d'examen par l'équipe.",
+    'ag.info.attente_modele': "Ton dossier est validé pour l'instant : nous attendons qu'un modèle soit disponible pour te l'attribuer.",
     'ag.info.entretien': 'Bonne nouvelle ! Tu as été retenu pour un entretien. Nous te contacterons.',
     'ag.info.accepte': 'Félicitations, ta candidature est acceptée ! Nous te contacterons très vite.',
     'ag.info.refuse': "Ta candidature n'a pas été retenue cette fois. Merci pour ton intérêt.",
@@ -250,7 +252,7 @@ const I18N = {
     'opt.chooseFirst': 'Choose first...',
     'err.generic': 'Error',
 
-    'st.nouveau': 'New', 'st.en_revue': 'Under review', 'st.entretien': 'Interview',
+    'st.nouveau': 'New', 'st.en_revue': 'Under review', 'st.attente_modele': 'Waiting for model', 'st.entretien': 'Interview',
     'st.accepte': 'Accepted', 'st.refuse': 'Declined',
 
     'v.Homme': 'Man', 'v.Femme': 'Woman', 'v.Messenger': 'Messenger', 'v.WhatsApp': 'WhatsApp',
@@ -303,6 +305,7 @@ const I18N = {
     'ag.sendError': 'Error while submitting',
     'ag.info.nouveau': 'Application received. You can still edit it until the recruiter opens it.',
     'ag.info.en_revue': 'Your file is being reviewed by the team.',
+    'ag.info.attente_modele': 'Your file is on hold: we are waiting for a model to become available to assign to you.',
     'ag.info.entretien': 'Good news! You have been selected for an interview. We will contact you.',
     'ag.info.accepte': 'Congratulations, your application has been accepted! We will contact you very soon.',
     'ag.info.refuse': 'Your application was not selected this time. Thank you for your interest.',
@@ -336,7 +339,7 @@ const I18N = {
   }
 };
 
-const STATUT_KEYS = ['nouveau', 'en_revue', 'entretien', 'accepte', 'refuse'];
+const STATUT_KEYS = ['nouveau', 'en_revue', 'attente_modele', 'entretien', 'accepte', 'refuse'];
 
 let LANG = 'fr';
 try {
