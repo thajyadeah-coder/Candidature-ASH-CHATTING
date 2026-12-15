@@ -8,7 +8,7 @@ var I18N = {
     'opt.choose': 'Choisir...',
     'opt.chooseFirst': "Choisir d'abord...",
 
-    'st.nouveau': 'Nouveau', 'st.en_revue': 'En revue', 'st.entretien': 'Entretien',
+    'st.nouveau': 'Nouveau', 'st.en_revue': 'En revue', 'st.attente_modele': 'Attente de modèle', 'st.entretien': 'Entretien',
     'st.accepte': 'Accepté', 'st.refuse': 'Refusé',
 
     'v.Homme': 'Homme', 'v.Femme': 'Femme', 'v.Messenger': 'Messenger', 'v.WhatsApp': 'WhatsApp',
@@ -75,6 +75,7 @@ var I18N = {
     'c.err.generic': 'Une erreur est survenue. Réessaie dans un instant.',
     'ag.info.nouveau': "Candidature reçue. Tu peux encore la modifier tant que le recruteur ne l'a pas ouverte.",
     'ag.info.en_revue': "Ton dossier est en cours d'examen par l'équipe.",
+    'ag.info.attente_modele': "Ton dossier est validé pour l'instant : nous attendons qu'un modèle soit disponible pour te l'attribuer.",
     'ag.info.entretien': 'Bonne nouvelle ! Tu as été retenu pour un entretien. Nous te contacterons.',
     'ag.info.accepte': 'Félicitations, ta candidature est acceptée ! Nous te contacterons très vite.',
     'ag.info.refuse': "Ta candidature n'a pas été retenue cette fois. Merci pour ton intérêt.",
@@ -116,7 +117,7 @@ var I18N = {
     'opt.choose': 'Choose...',
     'opt.chooseFirst': 'Choose first...',
 
-    'st.nouveau': 'New', 'st.en_revue': 'Under review', 'st.entretien': 'Interview',
+    'st.nouveau': 'New', 'st.en_revue': 'Under review', 'st.attente_modele': 'Waiting for model', 'st.entretien': 'Interview',
     'st.accepte': 'Accepted', 'st.refuse': 'Declined',
 
     'v.Homme': 'Man', 'v.Femme': 'Woman', 'v.Messenger': 'Messenger', 'v.WhatsApp': 'WhatsApp',
@@ -183,6 +184,7 @@ var I18N = {
     'c.err.generic': 'Something went wrong. Please try again in a moment.',
     'ag.info.nouveau': 'Application received. You can still edit it until the recruiter opens it.',
     'ag.info.en_revue': 'Your file is being reviewed by the team.',
+    'ag.info.attente_modele': 'Your file is on hold: we are waiting for a model to become available to assign to you.',
     'ag.info.entretien': 'Good news! You have been selected for an interview. We will contact you.',
     'ag.info.accepte': 'Congratulations, your application has been accepted! We will contact you very soon.',
     'ag.info.refuse': 'Your application was not selected this time. Thank you for your interest.',
@@ -220,7 +222,7 @@ var I18N = {
   }
 };
 
-var STATUT_KEYS = ['nouveau', 'en_revue', 'entretien', 'accepte', 'refuse'];
+var STATUT_KEYS = ['nouveau', 'en_revue', 'attente_modele', 'entretien', 'accepte', 'refuse'];
 
 var LANG = 'fr';
 try {
